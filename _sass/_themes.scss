@@ -67,7 +67,7 @@ $right-sidebar-width-wide   : auto;
 $susy: (
     columns: 12,
     column-width: 120px,
-    gutters: (1, 4),
+    gutters: 0.25,
     math: fluid,
     output: float,
     gutter-position: after,
