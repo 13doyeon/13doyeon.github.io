@@ -30,7 +30,7 @@
     @return ($value / 16px) * 1em;
   }
   @else if $unit == '%' {
-    @return ($value, 100%) * 1em;
+    @return ($value / 100%) * 1em;
   }
   @else if $unit == 'em' {
     @return $value;
