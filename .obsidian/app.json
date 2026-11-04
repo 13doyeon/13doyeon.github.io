@@ -3,5 +3,6 @@
   "useMarkdownLinks": true,
   "newFileLocation": "folder",
   "newFileFolderPath": "_posts",
-  "promptDelete": false
+  "promptDelete": false,
+  "newLinkFormat": "absolute"
 }
