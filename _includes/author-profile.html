@@ -174,3 +174,33 @@
     </ul>
   </div>
 </div>
+
+{% if site.categories.size > 0 %}
+<div class="author__categories">
+  <h3>Categories</h3>
+
+  {% assign sorted_categories = site.categories | sort %}
+
+  {% for category in sorted_categories %}
+    {% assign category_name = category[0] %}
+    {% assign category_posts = category[1] %}
+
+    <details class="author__category">
+      <summary>
+        {{ category_name }}
+        ({{ category_posts.size }})
+      </summary>
+
+      <ul>
+        {% for post in category_posts reversed %}
+          <li>
+            <a href="{{ post.url | relative_url }}">
+              {{ post.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</div>
+{% endif %}

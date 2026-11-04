@@ -36,3 +36,36 @@
     "layout/archive",
     "layout/sidebar"
 ;
+
+/* Profile sidebar categories */
+
+.author__categories {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--global-border-color);
+}
+
+.author__categories h3 {
+  font-size: 1.1em;
+  margin-bottom: 16px;
+}
+
+.author__category {
+  margin-bottom: 12px;
+}
+
+.author__category summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 6px 0;
+}
+
+.author__category ul {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+
+.author__category li {
+  margin-bottom: 8px;
+  font-size: 0.9em;
+}
