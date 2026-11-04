@@ -7,7 +7,7 @@
 # server process.
 
 # Basic Site Settings
-locale                   : "Korea"
+locale                   : "Republic of Korea"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Projects"
 title_separator          : "-"
