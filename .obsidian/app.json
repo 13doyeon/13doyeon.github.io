@@ -2,5 +2,6 @@
   "attachmentFolderPath": "image",
   "useMarkdownLinks": true,
   "newFileLocation": "folder",
-  "newFileFolderPath": "_posts"
+  "newFileFolderPath": "_posts",
+  "promptDelete": false
 }
