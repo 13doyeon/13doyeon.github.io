@@ -15,7 +15,8 @@
               "state": {
                 "file": "_posts/2026-11-04-ex4dgs.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": false
               },
               "icon": "lucide-file",
               "title": "2026-11-04-ex4dgs"
@@ -29,7 +30,8 @@
               "state": {
                 "file": "_posts/2026-11-05-4dgcpro.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": false
               },
               "icon": "lucide-file",
               "title": "2026-11-05-4dgcpro"
@@ -98,7 +100,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "869b56810d4b1ad6",
@@ -211,6 +214,7 @@
   "lastOpenFiles": [
     "_posts/2026-11-04-ex4dgs.md",
     "_posts/2026-11-05-4dgcpro.md",
+    "image/Pasted image 20261105143253.png",
     "image/Pasted image 20261105133354.png",
     "image/Pasted image 20261105061735.png",
     "image/Pasted image 20261105061657.png",
@@ -228,7 +232,6 @@
     "_posts/2026-11-04-this.md",
     "scripts/fix_image_paths.py",
     "image/Pasted image 20261104170141.png",
-    "image/Pasted image 20261104160908.png",
     "_posts/무제 4.md",
     "_posts/무제 3.md",
     "_posts/무제 1.md",
