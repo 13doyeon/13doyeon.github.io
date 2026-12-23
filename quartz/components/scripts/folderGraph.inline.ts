@@ -113,6 +113,7 @@ import {
     async function renderGraph(graph, fullSlug, renderGeneration) {
       var slug = simplifySlug(fullSlug);
       if (slug === "") slug = "index";
+      var isHome = slug === "/" || slug === "index";
       var visited = getVisited();
       removeAllChildren(graph);
 
@@ -124,7 +125,7 @@ import {
       var config = JSON.parse(graph.dataset["cfg"] || "{}");
       var enableDrag = config.drag;
       var enableZoom = config.zoom;
-      var depth = config.depth;
+      var depth = isHome ? -1 : config.depth;
       var scale = config.scale || 1;
       var repelForce = config.repelForce || 0.5;
       var centerForce = config.centerForce || 0.3;
@@ -132,7 +133,7 @@ import {
       var fontSize = config.fontSize || 0.6;
       var opacityScale = config.opacityScale || 1;
       var removeTags = config.removeTags || [];
-      var showTags = config.showTags;
+      var showTags = !isHome && config.showTags;
       var focusOnHover = config.focusOnHover;
       var enableRadial = config.enableRadial;
 
@@ -141,7 +142,9 @@ import {
         var dataRaw = await fetchData;
         data = new Map();
         for (var key in dataRaw) {
-          data.set(simplifySlug(key), dataRaw[key]);
+          var pageId = simplifySlug(key);
+          if (isHome && (pageId === "tags" || pageId.startsWith("tags/"))) continue;
+          data.set(pageId, dataRaw[key]);
         }
       } catch (err) {
         console.error("[Graph] Error loading data:", err);
@@ -166,7 +169,7 @@ import {
         }
       }
       var root = data.has("/") ? "/" : data.has("index") ? "index" : null;
-      Array.from(data.keys()).forEach(function (source) {
+      if (isHome) Array.from(data.keys()).forEach(function (source) {
         if (source === "/" || source === "index" || source.startsWith("tags/")) return;
         var parts = source.split("/").filter(Boolean);
         var folderDepth = source.endsWith("/") ? parts.length : parts.length - 1;
@@ -305,7 +308,7 @@ import {
           "collide",
           d3
             .forceCollide()
-            .radius(function (d) { return nodeRadius(d) + 4; })
+            .radius(function (d) { return nodeRadius(d) + (isHome ? 4 : 0); })
             .iterations(3),
         );
 
@@ -330,15 +333,15 @@ import {
       var currentTransform = d3.zoomIdentity;
 
       function nodeRadius(d) {
-        if (folderNodes.has(d.id)) return 14;
-        if (d.id.startsWith("tags/")) return 8;
+        if (isHome && folderNodes.has(d.id)) return 14;
         var numLinks = 0;
         for (var i = 0; i < graphLinks.length; i++) {
           if (graphLinks[i].source.id === d.id || graphLinks[i].target.id === d.id) {
             numLinks++;
           }
         }
-        return Math.min(5, 2 + Math.sqrt(numLinks));
+        var radius = 2 + Math.sqrt(numLinks);
+        return isHome ? Math.min(5, radius) : radius;
       }
 
       function nodeColor(d) {
@@ -451,7 +454,7 @@ import {
           resolution: window.devicePixelRatio * 4,
         });
         label.anchor.set(0.5, 1.2);
-        label.alpha = folderNodes.has(nodeId) || isTagNode ? 1 : 0;
+        label.alpha = isHome && folderNodes.has(nodeId) ? 1 : 0;
         label.scale.set(1 / scale);
         labelsContainer.addChild(label);
 
@@ -597,7 +600,7 @@ import {
 
           var activeLabels = [];
           for (var i = 0; i < nodeRenderData.length; i++) {
-            if (nodeRenderData[i].active || folderNodes.has(nodeRenderData[i].simulationData.id) || nodeRenderData[i].simulationData.id.startsWith("tags/")) {
+            if (nodeRenderData[i].active || (isHome && folderNodes.has(nodeRenderData[i].simulationData.id))) {
               activeLabels.push(nodeRenderData[i].label);
             }
           }
