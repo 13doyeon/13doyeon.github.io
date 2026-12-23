@@ -123,8 +123,8 @@ intersection-preserving sampling 최종 Gaussian 수 줄이기.
 
 ### 3) bicycle / train / drjohnson
 
-||SSIM (높)|PSNR (높)|LPIPS (낮)|Time|Num|Size|
-|---|---|---|---|---|---|---|
+||SSIM (높)|PSNR (높)|LPIPS (낮)|Time|
+|---|---|---|---|---|
 |bicycle|0.771|25.24|0.221|187|||
 |train|0.805|21.22|0.222|177|||
 |drjohnson|0.910|29.61|0.237|210|||

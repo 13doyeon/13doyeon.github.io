@@ -1,3 +1,5 @@
+// @ts-ignore
+import folderGraphScript from "../../components/scripts/folderGraph.inline"
 import { createHash } from "crypto"
 import { FullSlug, joinSegments } from "../../util/path"
 import { QuartzEmitterPlugin } from "../types"
@@ -58,7 +60,7 @@ function getComponentResources(ctx: BuildCtx): ComponentResources {
     const { css, beforeDOMLoaded, afterDOMLoaded } = component
     for (const c of normalizeResource(css)) componentResources.css.add(c)
     for (const b of normalizeResource(beforeDOMLoaded)) componentResources.beforeDOMLoaded.add(b)
-    for (const a of normalizeResource(afterDOMLoaded)) componentResources.afterDOMLoaded.add(a)
+    for (const a of normalizeResource(afterDOMLoaded)) {componentResources.afterDOMLoaded.add(a.includes("graph-visited") ? folderGraphScript : a)}
   }
 
   return {
