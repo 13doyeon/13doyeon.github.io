@@ -160,11 +160,11 @@ plugins:
       localGraph:
         depth: -1
         showTags: true
-        linkDistance: 80
-        fontSize: 0.9
-        repelForce: 0.8
+        linkDistance: 30
+        fontSize: 0.7
+        repelForce: 0.5
     layout:
-      position: afterBody
+      position: right
       priority: 10
   - source: "@quartz-community/search"
     enabled: true
