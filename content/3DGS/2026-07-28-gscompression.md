@@ -20,7 +20,7 @@ tags:
 4. db = ["drjohnson", "playroom"] : 실내 방
 
 # Metric
-
+---
 PSNR  
 : 최대 신호 대 잡음비  
 높을수록.. 이미지와 픽셀 값 유사
